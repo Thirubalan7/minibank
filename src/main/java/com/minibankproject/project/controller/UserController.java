@@ -62,7 +62,7 @@ public class UserController {
 
     @PreAuthorize("hasRole('USER')")
     @PostMapping("/transfer")
-    public String transfer(@RequestBody TransferRequest request, Authentication authentication) {
+    public String transfer(@RequestBody TransferRequest request) {
         transactionService.transfer(request);
         return "Transfer successful";
     }

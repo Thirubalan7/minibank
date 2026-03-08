@@ -32,7 +32,7 @@ public class TransactionServiceImpl implements TransactionService {
     @Override
     public void deposit(Long accountId,Double amount){
 
-        System.out.println("inside");
+
 
 
         AccountEntity account = accountRepository.findById(accountId)
@@ -97,14 +97,14 @@ public class TransactionServiceImpl implements TransactionService {
             throw new IllegalArgumentException("fromAccountId and toAccountId must be different");
         }
 
-        String email = currentUserEmail();
+
 
         AccountEntity from = accountRepository.findById(request.getFromAccountId())
                 .orElseThrow(() -> new RuntimeException("From account not found"));
         AccountEntity to = accountRepository.findById(request.getToAccountId())
                 .orElseThrow(() -> new RuntimeException("To account not found"));
 
-        assertOwner(from, email);
+
 
         double newFromBalance = safe(from.getBalance()) - request.getAmount();
         if (newFromBalance < 0) {
