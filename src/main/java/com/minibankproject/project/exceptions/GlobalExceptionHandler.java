@@ -12,34 +12,38 @@ import java.util.Map;
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(IllegalArgumentException.class)
-    public ResponseEntity<String> handleBadRequest(IllegalArgumentException ex){
+    public ResponseEntity<Map<String, Object>> handleBadRequest(IllegalArgumentException ex){
+
+        Map<String, Object> response = new HashMap<>();
+        response.put("success", false);
+        response.put("error", ex.getMessage());
+
         return ResponseEntity
-                .status(HttpStatus.NOT_FOUND)
-                .body(ex.getMessage());
+                .status(HttpStatus.BAD_REQUEST)
+                .body(response);
     }
 
     @ExceptionHandler(RuntimeException.class)
-    public ResponseEntity<Map<String,String>> handleNotFound(RuntimeException ex){
+    public ResponseEntity<Map<String, Object>> handleRuntime(RuntimeException ex){
 
-        Map<String,String> response=new HashMap<>();
-        response.put("error","");
-
-        response.put("success",ex.getMessage());
+        Map<String, Object> response = new HashMap<>();
+        response.put("success", false);
+        response.put("error", ex.getMessage());
 
         return ResponseEntity
                 .status(HttpStatus.OK)
                 .body(response);
-
-
-
-
-
-
     }
 
-    public ResponseEntity<String> handleUnauthorized(RuntimeException ex){
+    @ExceptionHandler(SecurityException.class)
+    public ResponseEntity<Map<String, Object>> handleUnauthorized(SecurityException ex){
+
+        Map<String, Object> response = new HashMap<>();
+        response.put("success", false);
+        response.put("error", ex.getMessage());
+
         return ResponseEntity
                 .status(HttpStatus.UNAUTHORIZED)
-                .body(ex.getMessage());
+                .body(response);
     }
 }

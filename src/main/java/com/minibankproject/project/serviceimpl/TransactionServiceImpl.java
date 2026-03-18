@@ -3,6 +3,7 @@ package com.minibankproject.project.serviceimpl;
 import com.minibankproject.project.dto.TransferRequest;
 import com.minibankproject.project.entity.AccountEntity;
 import com.minibankproject.project.entity.TransactionEntity;
+import com.minibankproject.project.enums.TransactionType;
 import com.minibankproject.project.kafka.TransactionProducer;
 import com.minibankproject.project.repository.AccountRepository;
 import com.minibankproject.project.repository.TransactionRepository;
@@ -41,7 +42,7 @@ public class TransactionServiceImpl implements TransactionService {
         accountRepository.save(account);
 
 
-        producer.sendTransaction(accountNumber, amount, "DEPOSIT");
+        producer.sendTransaction(accountNumber, amount, TransactionType.DEPOSIT);
 
     }
 
@@ -63,7 +64,7 @@ public class TransactionServiceImpl implements TransactionService {
 
         accountRepository.save(account);
 
-        producer.sendTransaction(accountNumber, amount, "WITHDRAW");
+        producer.sendTransaction(accountNumber, amount, TransactionType.WITHDRAW);
 
     }
 
@@ -117,7 +118,7 @@ public class TransactionServiceImpl implements TransactionService {
         inTx.setTransactionDate(now);
         transactionRepository.save(inTx);
 
-        producer.sendTransaction(request.getFromAccountId(), request.getAmount(), "TRANSFER");
+        producer.sendTransaction(request.getFromAccountId(), request.getAmount(), TransactionType.DEPOSIT);
 
     }
 
