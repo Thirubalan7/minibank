@@ -22,6 +22,7 @@ public class TransactionController {
     public List<TransactionEntity> getTransactions(@PathVariable Long accountId){
         System.out.println("hi i updated this");
         System.out.println("this is good");
+        System.out.println("this is good");
         return transactionService.getTransactions(accountId);
 
     }
