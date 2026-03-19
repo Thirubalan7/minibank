@@ -39,16 +39,6 @@ public class TransactionServiceImpl implements TransactionService {
                 .orElseThrow(() -> new RuntimeException("Account not found"));
 
 
-
-        accountRepository.save(account);
-
-        TransactionEntity tx = new TransactionEntity();
-        tx.setAccount(account);
-        tx.setAmount(amount);
-        tx.setType("DEPOSIT");
-        tx.setTransactionDate(LocalDateTime.now());
-        transactionRepository.save(tx);
-
         producer.sendTransaction(accountId, amount, "DEPOSIT");
 
     }
@@ -63,20 +53,6 @@ public class TransactionServiceImpl implements TransactionService {
                 .orElseThrow(() -> new RuntimeException("Account not found"));
 
 
-        double newBalance = safe(account.getBalance()) - amount;
-        if (newBalance < 0) {
-            throw new IllegalArgumentException("Insufficient funds");
-        }
-
-        account.setBalance(newBalance);
-        accountRepository.save(account);
-
-        TransactionEntity tx = new TransactionEntity();
-        tx.setAccount(account);
-        tx.setAmount(amount);
-        tx.setType("WITHDRAW");
-        tx.setTransactionDate(LocalDateTime.now());
-        transactionRepository.save(tx);
 
         producer.sendTransaction(accountId, amount, "WITHDRAW");
 
