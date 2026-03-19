@@ -19,6 +19,7 @@ public class TransactionController {
     @PreAuthorize("hasAnyRole('EMPLOYEE','MANAGER')")
     @GetMapping("/account/{accountId}")
     public List<TransactionEntity> getTransactions(@PathVariable Long accountId){
+        System.out.println("hi i updated this");
         return transactionService.getTransactions(accountId);
     }
 
